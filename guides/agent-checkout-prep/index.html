@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A ten-minute check: can AI shopping assistants read your product pages? | Second Aisle</title>
+<meta name="description" content="Advertorial from Second Aisle: what we found checking 25 online stores, three gaps that are easy to miss, and how to fix them safely.">
+<meta property="og:title" content="A ten-minute check: can AI shopping assistants read your product pages?">
+<meta property="og:description" content="Advertorial from Second Aisle: what we found checking 25 online stores, three gaps that are easy to miss, and how to fix them safely.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://rtmendes.github.io/secondaisle/guides/agent-checkout-prep/">
+<meta property="og:url" content="https://rtmendes.github.io/secondaisle/guides/agent-checkout-prep/">
+
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../styles.css">
+<script>document.documentElement.className='js'</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="../../index.html">Second Aisle</a>
+<button type="button" class="btn alt menu-btn" aria-expanded="false">Menu</button>
+<nav class="main" aria-label="Main"><a href="../../articles/index.html">Research</a><a href="../../lab/index.html">Lab</a><a href="../../readiness/index.html">Readiness check</a><a href="../../benchmark/index.html">Benchmark</a><a href="../../playbook/index.html">Playbook</a><a href="../../service/index.html">Store setup</a><a href="../../sponsors/index.html">Sponsors</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap narrow"><p class="adlabel"><strong>Advertorial.</strong> This is promotional content written by Second Aisle about its own service. Facts about third parties are linked to their sources on the <a href="../../sources/index.html">Sources</a> page.</p>
+<p class="eyebrow">Practical guide</p><h1>A ten-minute check: can AI shopping assistants read your product pages?</h1>
+<img class="photo" src="../../img/data.jpg" alt="An engineer working at two monitors in the evening" width="1536" height="1024" loading="lazy">
+<p class="lede">When a shopper asks an assistant to find a product, the assistant reads data, not design. If your price, stock and return terms are not available as data, the assistant has less to work with.</p>
+<h2>What we looked at</h2><p>On 2026-12-16 we read the public pages of 25 online stores. We could read 23 of them. On the one product page we read per store, 18 showed price, currency and availability together as structured data, and 3 did not. 4 could not be tested. <a href="../../benchmark/index.html">See the method and the full table.</a> It is a snapshot from public pages, so treat it as a prompt to check your own store, not a ranking.</p>
+<h2>Three gaps that are easy to miss</h2><h3>1. Price and stock only exist in the visual page</h3><p>People see them. Software may not. Adding structured product data to your product template makes them available as data. It is additive and reversible.</p><h3>2. Images without alt text</h3><p>Missing alt text hurts accessibility and leaves software guessing what an image shows. It is one of the most common catalog gaps and the safest to fix.</p><h3>3. Return terms that are only a banner or image</h3><p>If the terms are not readable text, neither shoppers nor software can quote them accurately. Publish them as text and keep one version.</p>
+<h2>A ten-minute check you can do today</h2><ol><li>Open one product page and view its source. Search for <code>application/ld+json</code>.</li><li>Check that price, currency and availability appear together in it.</li><li>Open three product images and look for alt text in the source.</li><li>Find your return policy. Is it text?</li><li>Open your <code>robots.txt</code> and look at what it says about AI crawlers.</li></ol>
+<h2>If you would rather not do it by hand</h2><p>We built a service that does the audit for free, shows every proposed change with its undo step, applies only what you approve to a copy of your theme, and checks the result. It never touches prices, stock, discounts, checkout, payments, customer data or orders. It is a pilot: we have not delivered it to a client yet, so we are offering it on agreed terms to a small number of stores.</p>
+<p class="row"><a class="btn" href="../../start-audit/index.html">Get your free audit</a><a class="btn alt" href="../../service/index.html">How the service works</a></p>
+<p class="note">We cannot promise sales, search ranking or appearance in any AI assistant. This work makes your catalog data complete and readable.</p></div>
+</main>
+<footer><div class="wrap">
+<p><a href="../../start/index.html">Where to start</a><a href="../../plans/monitor/index.html">Monitor plan</a><a href="../../plans/setup/index.html">Setup details</a><a href="../../start-audit/index.html">Free audit</a><a href="../../shows/index.html">Shows</a><a href="../../guests/index.html">Be a guest</a><a href="../../about/index.html">About</a><a href="../../sources/index.html">Sources</a><a href="../../disclosure/index.html">Editorial and disclosure</a><a href="../../privacy/index.html">Privacy</a></p>
+<p>Second Aisle is independent. It is not affiliated with, endorsed by or sponsored by American Express, Visa, Mastercard, Stripe, Google, OpenAI or any other company named here. Trademarks belong to their owners. Educational information, not legal or financial advice.</p>
+</div></footer>
+<script>window.SITE={"formEndpoint":"","intakeEndpoint":"","contactEmail":""}</script>
+<script src="../../app.js"></script>
+</body>
+</html>

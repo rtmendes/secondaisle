@@ -346,6 +346,26 @@
   $$('[data-audit]').forEach(audit);
   $$('[data-bench]').forEach(benchmark);
   $$('[data-quiz]').forEach(quiz);
+  /* ---- audit request form: never reports success it did not get ---- */
+  function intake(f) {
+    var msg = $('[data-msg]', f);
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var d = {}, fd = new FormData(f);
+      fd.forEach(function (v, k) { d[k] = v; });
+      d.consent = !!f.elements.consent.checked;
+      if (!CFG.intakeEndpoint) { msg.textContent = 'Audit requests are not open yet. Nothing was saved or sent.'; return; }
+      msg.textContent = 'Sending...';
+      fetch(CFG.intakeEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (x) {
+          if (x.ok) { msg.textContent = 'Received. Reference ' + x.j.reference + '. Watch your inbox: your audit usually arrives within about 15 minutes.'; f.reset(); }
+          else msg.textContent = x.j.errors ? 'Please fix: ' + x.j.errors.join('; ') : 'That did not send. Please try again later.';
+        })
+        .catch(function () { msg.textContent = 'That did not send. Please try again later.'; });
+    });
+  }
+  $$('form[data-intake]').forEach(intake);
   $$('form[data-signup]').forEach(signup);
 
   var search = $('[data-search]');
